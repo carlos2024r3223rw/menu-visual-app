@@ -1,0 +1,6 @@
+{
+  "name": "Menú Visual",
+  "description": "Sistema de menú visual interactivo con upselling automático, filtros de alérgenos, llamador de meseros y panel de control del dueño.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
