@@ -9,20 +9,16 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -31,7 +27,6 @@ import com.example.ui.AppLanguage
 import com.example.ui.LocalAppLanguage
 import com.example.ui.translated
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsDialog(
     currentLanguage: AppLanguage,
@@ -43,10 +38,16 @@ fun SettingsDialog(
     val language = LocalAppLanguage.current
 
     Dialog(onDismissRequest = onDismiss) {
-        Surface(
-            shape = RoundedCornerShape(16.dp),
-            color = MaterialTheme.colorScheme.surface,
-            modifier = Modifier.fillMaxWidth()
+        Card(
+            shape = RoundedCornerShape(24.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surface
+            ),
+            elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(8.dp)
+                .testTag("settings_dialog_modal")
         ) {
             Column(
                 modifier = Modifier
@@ -58,86 +59,92 @@ fun SettingsDialog(
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                     color = MaterialTheme.colorScheme.onSurface
                 )
-                
-                Spacer(modifier = Modifier.height(24.dp))
-                
-                // Language Dropdown
-                var languageExpanded by remember { mutableStateOf(false) }
-                ExposedDropdownMenuBox(
-                    expanded = languageExpanded,
-                    onExpandedChange = { languageExpanded = it }
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                // Language Section
+                Text(
+                    text = "Idioma".translated(language),
+                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    OutlinedTextField(
-                        value = if (currentLanguage == AppLanguage.SPANISH) "Español" else "English",
-                        onValueChange = {},
-                        readOnly = true,
-                        label = { Text("Idioma".translated(language)) },
-                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = languageExpanded) },
-                        colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
-                        modifier = Modifier.menuAnchor().fillMaxWidth()
-                    )
-                    ExposedDropdownMenu(
-                        expanded = languageExpanded,
-                        onDismissRequest = { languageExpanded = false }
+                    val isSpanish = currentLanguage == AppLanguage.SPANISH
+                    Button(
+                        onClick = { onLanguageSelected(AppLanguage.SPANISH) },
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (isSpanish) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh,
+                            contentColor = if (isSpanish) Color.White else MaterialTheme.colorScheme.onSurface
+                        ),
+                        modifier = Modifier.weight(1f).testTag("select_lang_spanish")
                     ) {
-                        DropdownMenuItem(
-                            text = { Text("Español") },
-                            onClick = {
-                                onLanguageSelected(AppLanguage.SPANISH)
-                                languageExpanded = false
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text("English") },
-                            onClick = {
-                                onLanguageSelected(AppLanguage.ENGLISH)
-                                languageExpanded = false
-                            }
-                        )
+                        Text("Español", fontWeight = FontWeight.Bold)
+                    }
+
+                    val isEnglish = currentLanguage == AppLanguage.ENGLISH
+                    Button(
+                        onClick = { onLanguageSelected(AppLanguage.ENGLISH) },
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (isEnglish) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceContainerHigh,
+                            contentColor = if (isEnglish) Color.White else MaterialTheme.colorScheme.onSurface
+                        ),
+                        modifier = Modifier.weight(1f).testTag("select_lang_english")
+                    ) {
+                        Text("English", fontWeight = FontWeight.Bold)
                     }
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(20.dp))
 
-                // Currency Dropdown
-                var currencyExpanded by remember { mutableStateOf(false) }
-                ExposedDropdownMenuBox(
-                    expanded = currencyExpanded,
-                    onExpandedChange = { currencyExpanded = it }
+                // Currency Section
+                Text(
+                    text = "Moneda".translated(language),
+                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    OutlinedTextField(
-                        value = "${currentCurrency.code} ${currentCurrency.symbol}",
-                        onValueChange = {},
-                        readOnly = true,
-                        label = { Text("Moneda".translated(language)) },
-                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = currencyExpanded) },
-                        colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors(),
-                        modifier = Modifier.menuAnchor().fillMaxWidth()
-                    )
-                    ExposedDropdownMenu(
-                        expanded = currencyExpanded,
-                        onDismissRequest = { currencyExpanded = false }
-                    ) {
-                        AppCurrency.values().forEach { curr ->
-                            DropdownMenuItem(
-                                text = { Text("${curr.code} ${curr.symbol}") },
-                                onClick = {
-                                    onCurrencySelected(curr)
-                                    currencyExpanded = false
-                                }
-                            )
+                    AppCurrency.values().forEach { curr ->
+                        val isSelected = currentCurrency == curr
+                        Button(
+                            onClick = { onCurrencySelected(curr) },
+                            shape = RoundedCornerShape(12.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
+                                contentColor = if (isSelected) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurface
+                            ),
+                            modifier = Modifier.weight(1f)
+                        ) {
+                            Text("${curr.code} (${curr.symbol})", fontWeight = FontWeight.Bold)
                         }
                     }
                 }
 
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(28.dp))
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End
                 ) {
-                    Button(onClick = onDismiss) {
-                        Text("Cerrar".translated(language))
+                    OutlinedButton(
+                        onClick = onDismiss,
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Cerrar".translated(language), fontWeight = FontWeight.Bold)
                     }
                 }
             }

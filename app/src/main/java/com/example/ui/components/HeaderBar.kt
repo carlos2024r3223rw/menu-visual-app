@@ -122,12 +122,10 @@ fun HeaderBar(
                 ) {
                     // Settings Button
                     Surface(
+                        onClick = onOpenSettings,
                         shape = CircleShape,
                         color = Color(0xFF372723),
-                        modifier = Modifier
-                            .size(36.dp)
-                            .clip(CircleShape)
-                            .clickable { onOpenSettings() }
+                        modifier = Modifier.size(36.dp)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
@@ -143,12 +141,10 @@ fun HeaderBar(
                         // Table selector button
                         Box {
                             Surface(
+                                onClick = { tableMenuExpanded = true },
                                 shape = RoundedCornerShape(20.dp),
                                 color = Color(0xFF2C1E1B),
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(20.dp))
-                                    .clickable { tableMenuExpanded = true }
-                                    .testTag("table_selector_button")
+                                modifier = Modifier.testTag("table_selector_button")
                             ) {
                                 Row(
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -187,12 +183,11 @@ fun HeaderBar(
 
                         // Call waiter button
                         Surface(
+                            onClick = onOpenCallWaiterModal,
                             shape = CircleShape,
                             color = Color(0xFF98402D),
                             modifier = Modifier
                                 .size(36.dp)
-                                .clip(CircleShape)
-                                .clickable { onOpenCallWaiterModal() }
                                 .testTag("call_waiter_header_button")
                         ) {
                             Box(contentAlignment = Alignment.Center) {
@@ -208,15 +203,14 @@ fun HeaderBar(
 
                     // Mode Switcher Toggle button
                     Surface(
+                        onClick = {
+                            val nextMode = if (currentMode == AppMode.CLIENT_TABLE) AppMode.OWNER_ADMIN else AppMode.CLIENT_TABLE
+                            onModeToggle(nextMode)
+                        },
                         shape = CircleShape,
                         color = if (currentMode == AppMode.OWNER_ADMIN) Color(0xFFFFB300) else Color(0xFF372723),
                         modifier = Modifier
                             .size(36.dp)
-                            .clip(CircleShape)
-                            .clickable {
-                                val nextMode = if (currentMode == AppMode.CLIENT_TABLE) AppMode.OWNER_ADMIN else AppMode.CLIENT_TABLE
-                                onModeToggle(nextMode)
-                            }
                             .testTag("mode_toggle_button")
                     ) {
                         Box(contentAlignment = Alignment.Center) {
@@ -252,7 +246,7 @@ fun HeaderBar(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "¡Tienes $activeCallsCount solicitudes pendientes de mesas!",
+                                text = if (activeCallsCount == 1) "¡Tienes 1 solicitud pendiente de mesa!".translated(language) else "¡Tienes %d solicitudes pendientes de mesas!".translated(language).format(activeCallsCount),
                                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                                 color = Color.White
                             )

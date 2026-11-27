@@ -97,7 +97,7 @@ fun MainScreen(viewModel: MenuViewModel) {
 
     LaunchedEffect(userNotification) {
         userNotification?.let { msg ->
-            snackbarHostState.showSnackbar(msg)
+            snackbarHostState.showSnackbar(msg.translated(currentLanguage))
             viewModel.clearNotification()
         }
     }
@@ -181,12 +181,12 @@ fun MainScreen(viewModel: MenuViewModel) {
                                 )
                                 Spacer(modifier = Modifier.height(12.dp))
                                 Text(
-                                    text = "No se encontraron platillos con esos filtros.",
+                                    text = "No se encontraron platillos con esos filtros.".translated(currentLanguage),
                                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                                     textAlign = TextAlign.Center
                                 )
                                 Text(
-                                    text = "Prueba cambiando de categoría o limpiando la búsqueda.",
+                                    text = "Prueba cambiando de categoría o limpiando la búsqueda.".translated(currentLanguage),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     textAlign = TextAlign.Center

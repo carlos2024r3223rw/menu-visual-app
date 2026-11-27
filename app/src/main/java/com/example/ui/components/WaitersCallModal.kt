@@ -35,13 +35,23 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 
+import com.example.ui.LocalAppLanguage
+import com.example.ui.translated
+
+import androidx.compose.ui.window.DialogProperties
+
 @Composable
 fun WaitersCallModal(
     tableNumber: Int,
     onSendCall: (type: String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    Dialog(onDismissRequest = onDismiss) {
+    val language = LocalAppLanguage.current
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
         Card(
             shape = RoundedCornerShape(28.dp),
             colors = CardDefaults.cardColors(
@@ -49,7 +59,7 @@ fun WaitersCallModal(
             ),
             elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
             modifier = Modifier
-                .fillMaxWidth()
+                .fillMaxWidth(0.9f)
                 .padding(8.dp)
                 .testTag("waiter_call_modal")
         ) {
@@ -66,7 +76,7 @@ fun WaitersCallModal(
                 ) {
                     Icon(
                         imageVector = Icons.Default.NotificationsActive,
-                        contentDescription = "Llamar Mesero",
+                        contentDescription = "Llamar Mesero".translated(language),
                         tint = Color.White,
                         modifier = Modifier
                             .padding(12.dp)
@@ -77,13 +87,13 @@ fun WaitersCallModal(
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Text(
-                    text = "Llamar al Mesero",
+                    text = "Llamar al Mesero".translated(language),
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                     color = MaterialTheme.colorScheme.onSurface
                 )
 
                 Text(
-                    text = "Mesa $tableNumber",
+                    text = "${"Mesa".translated(language)} $tableNumber",
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -91,7 +101,7 @@ fun WaitersCallModal(
                 Spacer(modifier = Modifier.height(6.dp))
 
                 Text(
-                    text = "Selecciona la asistencia que necesitas y tu mesero vendrá de inmediato:",
+                    text = "Selecciona la asistencia que necesitas y tu mesero vendrá de inmediato:".translated(language),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -101,8 +111,8 @@ fun WaitersCallModal(
 
                 // Option 1: Pedir Cuenta
                 WaitersCallOptionCard(
-                    title = "💳 Pedir la Cuenta",
-                    description = "Traer la cuenta a Mesa $tableNumber (Efectivo/Tarjeta)",
+                    title = "Pedir la Cuenta".translated(language),
+                    description = if (language == com.example.ui.AppLanguage.ENGLISH) "Bring the bill to Table $tableNumber (Cash/Card)" else "Traer la cuenta a Mesa $tableNumber (Efectivo/Tarjeta)",
                     icon = Icons.Default.CreditCard,
                     bgColor = Color(0xFFE8F5E9),
                     textColor = Color(0xFF1B5E20),
@@ -117,8 +127,8 @@ fun WaitersCallModal(
 
                 // Option 2: Necesito Atención
                 WaitersCallOptionCard(
-                    title = "🛎️ Necesito Atención",
-                    description = "Atención general de mesero en mesa",
+                    title = "Necesito Atención".translated(language),
+                    description = "Atención general de mesero en mesa".translated(language),
                     icon = Icons.Default.Person,
                     bgColor = Color(0xFFFFF3E0),
                     textColor = Color(0xFFE65100),
@@ -133,8 +143,8 @@ fun WaitersCallModal(
 
                 // Option 3: Agua / Hielo
                 WaitersCallOptionCard(
-                    title = "🧊 Solicitar Agua / Hielo",
-                    description = "Solicitar jarra de agua o cubos de hielo extra",
+                    title = "Solicitar Agua / Hielo".translated(language),
+                    description = "Solicitar jarra de agua o cubos de hielo extra".translated(language),
                     icon = Icons.Default.LocalDrink,
                     bgColor = Color(0xFFE1F5FE),
                     textColor = Color(0xFF0277BD),
@@ -152,7 +162,7 @@ fun WaitersCallModal(
                     shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Cancelar")
+                    Text("Cancelar".translated(language))
                 }
             }
         }

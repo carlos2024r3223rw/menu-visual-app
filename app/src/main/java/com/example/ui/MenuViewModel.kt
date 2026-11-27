@@ -198,10 +198,12 @@ class MenuViewModel(private val repository: MenuRepository) : ViewModel() {
 
     fun setLanguage(language: AppLanguage) {
         _currentLanguage.value = language
+        _userNotification.value = if (language == AppLanguage.SPANISH) "Idioma cambiado a Español" else "Language changed to English"
     }
 
     fun setCurrency(currency: AppCurrency) {
         _currentCurrency.value = currency
+        _userNotification.value = "Moneda cambiada a ${currency.code}"
     }
 
     // Dish view detail
@@ -258,7 +260,7 @@ class MenuViewModel(private val repository: MenuRepository) : ViewModel() {
         }
         forceAddToCart(discountedUpsellItem, isUpsell = true)
         _upsellCandidate.value = null
-        _userNotification.value = "🔥 ¡Gran elección! Combo especial con ${upsellItem.name} agregado."
+        _userNotification.value = "¡Gran elección! Combo especial con ${upsellItem.name} agregado."
     }
 
     fun declineUpsell(mainItem: MenuItem) {
@@ -306,18 +308,33 @@ class MenuViewModel(private val repository: MenuRepository) : ViewModel() {
                 total = totalAmount
             )
             _cartItems.value = emptyList()
-            _userNotification.value = "🚀 ¡Pedido enviado a cocina para Mesa $tableNum! Buen provecho."
+            _userNotification.value = if (_currentLanguage.value == AppLanguage.ENGLISH) {
+                "Order sent to kitchen for Table $tableNum! Enjoy your meal."
+            } else {
+                "¡Pedido enviado a cocina para Mesa $tableNum! Buen provecho."
+            }
         }
     }
 
     // Waiter Call Action
     fun callWaiter(type: String, customNote: String = "") {
         val tableNum = _selectedTable.value
-        val title = when (type) {
-            "REQUEST_BILL" -> "💳 Mesa $tableNum pide la cuenta"
-            "NEED_ATTENTION" -> "🛎️ Mesa $tableNum solicita atención de mesero"
-            "REQUEST_WATER" -> "🧊 Mesa $tableNum solicita agua o hielos extra"
-            else -> "Mesa $tableNum: $customNote"
+        val lang = _currentLanguage.value
+
+        val title = if (lang == AppLanguage.ENGLISH) {
+            when (type) {
+                "REQUEST_BILL" -> "Table $tableNum asks for the bill"
+                "NEED_ATTENTION" -> "Table $tableNum requests waiter assistance"
+                "REQUEST_WATER" -> "Table $tableNum requests extra water or ice"
+                else -> "Table $tableNum: $customNote"
+            }
+        } else {
+            when (type) {
+                "REQUEST_BILL" -> "Mesa $tableNum pide la cuenta"
+                "NEED_ATTENTION" -> "Mesa $tableNum solicita atención de mesero"
+                "REQUEST_WATER" -> "Mesa $tableNum solicita agua o hielos extra"
+                else -> "Mesa $tableNum: $customNote"
+            }
         }
 
         viewModelScope.launch {
@@ -326,9 +343,16 @@ class MenuViewModel(private val repository: MenuRepository) : ViewModel() {
                 type = type,
                 note = title
             )
-            val msg = when (type) {
-                "REQUEST_BILL" -> "Solicitud enviada: Un mesero traerá la cuenta a la Mesa $tableNum."
-                else -> "Un mesero atenderá la Mesa $tableNum en un instante."
+            val msg = if (lang == AppLanguage.ENGLISH) {
+                when (type) {
+                    "REQUEST_BILL" -> "Request sent: A waiter will bring the bill to Table $tableNum."
+                    else -> "A waiter will attend Table $tableNum in a moment."
+                }
+            } else {
+                when (type) {
+                    "REQUEST_BILL" -> "Solicitud enviada: Un mesero traerá la cuenta a la Mesa $tableNum."
+                    else -> "Un mesero atenderá la Mesa $tableNum en un instante."
+                }
             }
             _userNotification.value = msg
         }

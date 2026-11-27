@@ -62,7 +62,7 @@ fun AddDishDialog(
                     .verticalScroll(rememberScrollState())
             ) {
                 Text(
-                    text = "Agregar Nuevo Platillo",
+                    text = "Agregar Nuevo Platillo".translated(language),
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
                 )
 
@@ -71,7 +71,7 @@ fun AddDishDialog(
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Nombre del Platillo") },
+                    label = { Text("Nombre del Platillo".translated(language)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -81,7 +81,7 @@ fun AddDishDialog(
                 OutlinedTextField(
                     value = category,
                     onValueChange = { category = it },
-                    label = { Text("Categoría (Entradas, Fuertes, Bebidas, Postres)") },
+                    label = { Text("Categoría (Entradas, Fuertes, Bebidas, Postres)".translated(language)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -91,7 +91,7 @@ fun AddDishDialog(
                 OutlinedTextField(
                     value = description,
                     onValueChange = { description = it },
-                    label = { Text("Descripción corta tentadora") },
+                    label = { Text("Descripción corta tentadora".translated(language)) },
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -100,7 +100,7 @@ fun AddDishDialog(
                 OutlinedTextField(
                     value = priceText,
                     onValueChange = { priceText = it },
-                    label = { Text("Precio (${currency.symbol})") },
+                    label = { Text("Precio (${currency.symbol})".translated(language)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -109,15 +109,15 @@ fun AddDishDialog(
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = isGlutenFree, onCheckedChange = { isGlutenFree = it })
-                    Text("🌾 Sin Gluten")
+                    Text("🌾 " + "Sin Gluten".translated(language))
                     Spacer(modifier = Modifier.width(12.dp))
                     Checkbox(checked = isVegetarian, onCheckedChange = { isVegetarian = it })
-                    Text("🌿 Veggie")
+                    Text("🌿 " + "Veggie".translated(language))
                 }
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = isSpicy, onCheckedChange = { isSpicy = it })
-                    Text("🌶️ Picante")
+                    Text("🌶️ " + "Picante".translated(language))
                 }
 
                 Spacer(modifier = Modifier.height(20.dp))
@@ -141,7 +141,7 @@ fun AddDishDialog(
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Publicar al Menú al Instante")
+                    Text("Publicar al Menú al Instante".translated(language))
                 }
             }
         }

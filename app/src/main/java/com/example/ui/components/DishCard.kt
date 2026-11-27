@@ -79,14 +79,16 @@ fun DishCard(
                     .height(130.dp)
                     .background(getDishGradient(dish))
             ) {
-                // Dish Category Watermark / Large Icon representation
+                // Dish Category Watermark representation
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        text = getCategoryEmoji(dish.category),
-                        fontSize = 54.sp
+                    Icon(
+                        imageVector = Icons.Default.LocalFireDepartment,
+                        contentDescription = null,
+                        tint = Color.White.copy(alpha = 0.25f),
+                        modifier = Modifier.size(54.dp)
                     )
                 }
 
@@ -116,7 +118,7 @@ fun DishCard(
                             tonalElevation = 2.dp
                         ) {
                             Text(
-                                text = "🔥 ${dish.badgeTag}",
+                                text = dish.badgeTag.translated(language),
                                 style = MaterialTheme.typography.labelSmall.copy(
                                     fontWeight = FontWeight.Black,
                                     fontSize = 10.sp
@@ -155,31 +157,36 @@ fun DishCard(
                         Spacer(modifier = Modifier.width(1.dp))
                     }
 
-                    // Price Tag Badge on Banner (Professional Polish style)
+                    // Compact Price Tag Badge on Banner
                     Surface(
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(10.dp),
                         color = Color(0xFFFFDAD4)
                     ) {
-                        Column(
-                            horizontalAlignment = Alignment.End,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier.padding(horizontal = 7.dp, vertical = 3.dp)
                         ) {
                             Text(
                                 text = formatPrice(dish.price, currency),
-                                style = MaterialTheme.typography.titleMedium.copy(
+                                style = MaterialTheme.typography.labelMedium.copy(
                                     fontWeight = FontWeight.Black,
-                                    fontSize = 14.sp
+                                    fontSize = 12.sp
                                 ),
-                                color = Color(0xFF98402D)
+                                color = Color(0xFF98402D),
+                                maxLines = 1,
+                                softWrap = false
                             )
                             if (dish.originalPrice != null && dish.originalPrice > dish.price) {
+                                Spacer(modifier = Modifier.width(4.dp))
                                 Text(
                                     text = formatPrice(dish.originalPrice, currency),
                                     style = MaterialTheme.typography.labelSmall.copy(
                                         textDecoration = TextDecoration.LineThrough,
                                         fontSize = 10.sp
                                     ),
-                                    color = Color(0xFF534341)
+                                    color = Color(0xFF534341),
+                                    maxLines = 1,
+                                    softWrap = false
                                 )
                             }
                         }
@@ -227,7 +234,7 @@ fun DishCard(
                     .padding(12.dp)
             ) {
                 Text(
-                    text = dish.name,
+                    text = dish.name.translated(language),
                     style = MaterialTheme.typography.titleSmall.copy(
                         fontWeight = FontWeight.Bold,
                         fontSize = 15.sp
@@ -239,7 +246,7 @@ fun DishCard(
                 Spacer(modifier = Modifier.height(2.dp))
 
                 Text(
-                    text = dish.description,
+                    text = dish.description.translated(language),
                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,
@@ -255,13 +262,13 @@ fun DishCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     if (dish.isGlutenFree) {
-                        DietaryBadge(label = "🌾 " + "Sin Gluten".translated(language), color = Color(0xFF2E7D32))
+                        DietaryBadge(label = "Sin Gluten".translated(language), color = Color(0xFF2E7D32))
                     }
                     if (dish.isVegetarian) {
-                        DietaryBadge(label = "🌿 " + "Vegetariano".translated(language), color = Color(0xFF388E3C))
+                        DietaryBadge(label = "Vegetariano".translated(language), color = Color(0xFF388E3C))
                     }
                     if (dish.isSpicy) {
-                        DietaryBadge(label = "🌶️ " + "Picante".translated(language), color = Color(0xFFD32F2F))
+                        DietaryBadge(label = "Picante".translated(language), color = Color(0xFFD32F2F))
                     }
                 }
 
@@ -328,16 +335,7 @@ private fun DietaryBadge(label: String, color: Color) {
     }
 }
 
-private fun getCategoryEmoji(category: String): String {
-    return when (category.lowercase()) {
-        "entradas" -> "🥗"
-        "platos fuertes" -> "🍔"
-        "bebidas" -> "🍹"
-        "postres" -> "🍰"
-        "para compartir" -> "🌮"
-        else -> "🍽️"
-    }
-}
+
 
 private fun getDishGradient(dish: MenuItem): Brush {
     return when (dish.category.lowercase()) {

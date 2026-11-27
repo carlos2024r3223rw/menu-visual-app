@@ -154,7 +154,7 @@ fun CategoryAndFiltersRow(
             FilterChip(
                 selected = bestsellersOnly,
                 onClick = onToggleBestseller,
-                label = { Text("⭐ " + "MÁS VENDIDOS".translated(language), fontWeight = FontWeight.SemiBold) },
+                label = { Text("MÁS VENDIDOS".translated(language), fontWeight = FontWeight.SemiBold) },
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = Color(0xFFFFB300),
                     selectedLabelColor = Color.Black
@@ -165,7 +165,7 @@ fun CategoryAndFiltersRow(
             FilterChip(
                 selected = glutenFreeOnly,
                 onClick = onToggleGlutenFree,
-                label = { Text("🌾 " + "Sin Gluten".translated(language), fontWeight = FontWeight.Medium) },
+                label = { Text("Sin Gluten".translated(language), fontWeight = FontWeight.Medium) },
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = Color(0xFF81C784),
                     selectedLabelColor = Color.Black
@@ -176,7 +176,7 @@ fun CategoryAndFiltersRow(
             FilterChip(
                 selected = vegetarianOnly,
                 onClick = onToggleVegetarian,
-                label = { Text("🌿 " + "Vegetariano".translated(language), fontWeight = FontWeight.Medium) },
+                label = { Text("Vegetariano".translated(language), fontWeight = FontWeight.Medium) },
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = Color(0xFF66BB6A),
                     selectedLabelColor = Color.White
@@ -187,7 +187,7 @@ fun CategoryAndFiltersRow(
             FilterChip(
                 selected = spicyOnly,
                 onClick = onToggleSpicy,
-                label = { Text("🌶️ " + "Picante".translated(language), fontWeight = FontWeight.Medium) },
+                label = { Text("Picante".translated(language), fontWeight = FontWeight.Medium) },
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = Color(0xFFEF5350),
                     selectedLabelColor = Color.White

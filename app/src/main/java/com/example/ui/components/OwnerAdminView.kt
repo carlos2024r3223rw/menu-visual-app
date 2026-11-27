@@ -62,7 +62,6 @@ import com.example.data.local.MenuItem
 import com.example.data.local.OrderHistory
 import com.example.data.local.WaitersCall
 import com.example.ui.AdminTab
-
 import com.example.ui.LocalAppCurrency
 import com.example.ui.LocalAppLanguage
 import com.example.ui.formatPrice
@@ -93,7 +92,7 @@ fun OwnerAdminView(
                     contentColor = Color.White,
                     modifier = Modifier.testTag("add_new_dish_fab")
                 ) {
-                    Icon(imageVector = Icons.Default.Add, contentDescription = "Nuevo Platillo")
+                    Icon(imageVector = Icons.Default.Add, contentDescription = "Agregar Nuevo Platillo".translated(language))
                 }
             }
         }
@@ -111,14 +110,14 @@ fun OwnerAdminView(
                 Tab(
                     selected = activeTab == AdminTab.STOCK_AND_PRICES,
                     onClick = { onTabSelected(AdminTab.STOCK_AND_PRICES) },
-                    text = { Text("⚡ Stock & Precios", fontWeight = FontWeight.Bold) },
+                    text = { Text("Stock & Precios".translated(language), fontWeight = FontWeight.Bold) },
                     icon = { Icon(imageVector = Icons.Default.RestaurantMenu, contentDescription = null) },
                     modifier = Modifier.testTag("admin_tab_stock")
                 )
                 Tab(
                     selected = activeTab == AdminTab.ANALYTICS,
                     onClick = { onTabSelected(AdminTab.ANALYTICS) },
-                    text = { Text("📊 Analítica Ventas", fontWeight = FontWeight.Bold) },
+                    text = { Text("Analítica Ventas".translated(language), fontWeight = FontWeight.Bold) },
                     icon = { Icon(imageVector = Icons.Default.Analytics, contentDescription = null) },
                     modifier = Modifier.testTag("admin_tab_analytics")
                 )
@@ -127,7 +126,7 @@ fun OwnerAdminView(
                     onClick = { onTabSelected(AdminTab.WAITER_RADAR) },
                     text = {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Text("🛎️ Meseros", fontWeight = FontWeight.Bold)
+                            Text("Meseros".translated(language), fontWeight = FontWeight.Bold)
                             if (activeCalls.isNotEmpty()) {
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Surface(
@@ -180,6 +179,7 @@ private fun AdminStockAndPricesTab(
     onToggleStock: (id: Int, currentAvailable: Boolean) -> Unit,
     onEditDish: (MenuItem) -> Unit
 ) {
+    val language = LocalAppLanguage.current
     val currency = LocalAppCurrency.current
     Column(
         modifier = Modifier
@@ -202,7 +202,7 @@ private fun AdminStockAndPricesTab(
                 )
                 Spacer(modifier = Modifier.width(10.dp))
                 Text(
-                    text = "Control en Tiempo Real: Desactiva platillos agotados en un toque para ocultarlos o marcar 'Agotado' al instante en las tablets.",
+                    text = "Control en Tiempo Real: Desactiva platillos agotados en un toque para ocultarlos o marcar 'Agotado' al instante en las tablets.".translated(language),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color(0xFF1B5E20)
                 )
@@ -235,7 +235,7 @@ private fun AdminStockAndPricesTab(
                         Column(modifier = Modifier.weight(1f)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(
-                                    text = item.name,
+                                    text = item.name.translated(language),
                                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                                 )
                                 if (!item.isAvailable) {
@@ -245,7 +245,7 @@ private fun AdminStockAndPricesTab(
                                         color = Color.Red
                                     ) {
                                         Text(
-                                            text = "AGOTADO",
+                                            text = "AGOTADO".translated(language),
                                             fontSize = 9.sp,
                                             fontWeight = FontWeight.Bold,
                                             color = Color.White,
@@ -259,7 +259,7 @@ private fun AdminStockAndPricesTab(
 
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(
-                                    text = "Precio: ${formatPrice(item.price, currency)}",
+                                    text = "${"Precio".translated(language)}: ${formatPrice(item.price, currency)}",
                                     style = MaterialTheme.typography.bodyMedium.copy(
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.primary
@@ -268,7 +268,7 @@ private fun AdminStockAndPricesTab(
                                 if (item.badgeTag != null) {
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(
-                                        text = "• Tag: ${item.badgeTag}",
+                                        text = "• Tag: ${item.badgeTag.translated(language)}",
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -283,7 +283,7 @@ private fun AdminStockAndPricesTab(
                             IconButton(onClick = { onEditDish(item) }) {
                                 Icon(
                                     imageVector = Icons.Default.Edit,
-                                    contentDescription = "Editar Precio",
+                                    contentDescription = "Editar Precio & Promoción".translated(language),
                                     tint = MaterialTheme.colorScheme.primary
                                 )
                             }
@@ -313,6 +313,7 @@ private fun AdminAnalyticsTab(
     totalOrdersCount: Int,
     orderHistory: List<OrderHistory>
 ) {
+    val language = LocalAppLanguage.current
     val currency = LocalAppCurrency.current
     val scrollState = rememberScrollState()
 
@@ -320,9 +321,6 @@ private fun AdminAnalyticsTab(
     val highViewLowOrderDish = menuItems.maxByOrNull {
         if (it.orderCount > 0) (it.viewsCount.toDouble() / it.orderCount) else (it.viewsCount * 2.0)
     }
-
-    // Top selling dish
-    val topSellingDish = menuItems.maxByOrNull { it.orderCount }
 
     Column(
         modifier = Modifier
@@ -347,7 +345,7 @@ private fun AdminAnalyticsTab(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(imageVector = Icons.Default.PointOfSale, contentDescription = null, tint = Color(0xFFFFD54F))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Ventas Hoy", style = MaterialTheme.typography.labelMedium, color = Color.LightGray)
+                        Text("Ventas Hoy".translated(language), style = MaterialTheme.typography.labelMedium, color = Color.LightGray)
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
@@ -369,11 +367,11 @@ private fun AdminAnalyticsTab(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(imageVector = Icons.Default.TrendingUp, contentDescription = null, tint = Color(0xFF81C784))
                         Spacer(modifier = Modifier.width(6.dp))
-                        Text("Pedidos", style = MaterialTheme.typography.labelMedium, color = Color.LightGray)
+                        Text("Pedidos".translated(language), style = MaterialTheme.typography.labelMedium, color = Color.LightGray)
                     }
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "$totalOrdersCount órdenes",
+                        text = "$totalOrdersCount " + "órdenes".translated(language),
                         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Black),
                         color = Color.White
                     )
@@ -400,7 +398,7 @@ private fun AdminAnalyticsTab(
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "OPORTUNIDAD DE MEJORA EN MENÚ",
+                            text = "OPORTUNIDAD DE MEJORA EN MENÚ".translated(language),
                             style = MaterialTheme.typography.labelLarge.copy(
                                 fontWeight = FontWeight.Black,
                                 letterSpacing = 1.sp
@@ -412,7 +410,7 @@ private fun AdminAnalyticsTab(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Text(
-                        text = "👁️ ${highViewLowOrderDish.name}",
+                        text = highViewLowOrderDish.name.translated(language),
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                         color = Color.Black
                     )
@@ -420,7 +418,7 @@ private fun AdminAnalyticsTab(
                     Spacer(modifier = Modifier.height(4.dp))
 
                     Text(
-                        text = "Visto ${highViewLowOrderDish.viewsCount} veces en la tablet pero solo pedido ${highViewLowOrderDish.orderCount} veces.",
+                        text = "Visto %d veces en la tablet pero solo pedido %d veces.".translated(language).format(highViewLowOrderDish.viewsCount, highViewLowOrderDish.orderCount),
                         style = MaterialTheme.typography.bodyMedium,
                         color = Color(0xFF3E2723)
                     )
@@ -432,7 +430,7 @@ private fun AdminAnalyticsTab(
                         color = Color(0xFFFFECB3)
                     ) {
                         Text(
-                            text = "💡 Recomendación del Sistema: El platillo llama mucho la atención. Prueba bajar su precio $20 o mejorar la foto/descripción para aumentar conversión.",
+                            text = "Recomendación del Sistema: El platillo llama mucho la atención. Prueba bajar su precio $20 o mejorar la foto/descripción para aumentar conversión.".translated(language),
                             style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
                             color = Color(0xFF5D4037),
                             modifier = Modifier.padding(10.dp)
@@ -454,7 +452,7 @@ private fun AdminAnalyticsTab(
                     Icon(imageVector = Icons.Default.Analytics, contentDescription = null, tint = Color(0xFF0288D1))
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "COMBINACIÓN UPSELLING TOP",
+                        text = "COMBINACIÓN UPSELLING TOP".translated(language),
                         style = MaterialTheme.typography.labelLarge.copy(
                             fontWeight = FontWeight.Black,
                             letterSpacing = 1.sp
@@ -466,13 +464,13 @@ private fun AdminAnalyticsTab(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 Text(
-                    text = "🚀 Hamburguesa Trufa + Papas Trufadas & Cerveza",
+                    text = "Hamburguesa Trufa + Papas Trufadas & Cerveza".translated(language),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                     color = Color(0xFF01579B)
                 )
 
                 Text(
-                    text = "El 42% de los clientes aceptan la sugerencia automática al agregar la hamburguesa.",
+                    text = "El 42% de los clientes aceptan la sugerencia automática al agregar la hamburguesa.".translated(language),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color(0xFF0277BD)
                 )
@@ -481,7 +479,7 @@ private fun AdminAnalyticsTab(
 
         // Ranking of Dishes
         Text(
-            text = "🏆 Platillos Más Vendidos",
+            text = "Platillos Más Vendidos".translated(language),
             style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
         )
 
@@ -497,15 +495,15 @@ private fun AdminAnalyticsTab(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Column {
-                        Text(text = dish.name, style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
-                        Text(text = "Categoría: ${dish.category}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(text = dish.name.translated(language), style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold))
+                        Text(text = "${"Categoría:".translated(language)} ${dish.category.translated(language)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Surface(
                         shape = RoundedCornerShape(10.dp),
                         color = MaterialTheme.colorScheme.primaryContainer
                     ) {
                         Text(
-                            text = "${dish.orderCount} pedidos",
+                            text = "${dish.orderCount} " + "pedidos".translated(language),
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
@@ -522,6 +520,7 @@ private fun AdminWaiterRadarTab(
     activeCalls: List<WaitersCall>,
     onMarkAttended: (Int) -> Unit
 ) {
+    val language = LocalAppLanguage.current
     if (activeCalls.isEmpty()) {
         Box(
             modifier = Modifier
@@ -538,11 +537,11 @@ private fun AdminWaiterRadarTab(
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
-                    text = "¡Todas las mesas están atendidas!",
+                    text = "¡Todas las mesas están atendidas!".translated(language),
                     style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                 )
                 Text(
-                    text = "No hay solicitudes pendientes de meseros en este momento.",
+                    text = "No hay solicitudes pendientes de meseros en este momento.".translated(language),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -579,7 +578,7 @@ private fun AdminWaiterRadarTab(
                                 color = if (call.type == "REQUEST_BILL") Color(0xFF2E7D32) else Color(0xFFE65100)
                             ) {
                                 Text(
-                                    text = if (call.type == "REQUEST_BILL") "💳 PIDE LA CUENTA" else "🛎️ ATENCIÓN MESERO",
+                                    text = if (call.type == "REQUEST_BILL") "PIDE LA CUENTA".translated(language) else "ATENCIÓN MESERO".translated(language),
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Black,
                                     color = Color.White,
@@ -590,13 +589,13 @@ private fun AdminWaiterRadarTab(
                             Spacer(modifier = Modifier.height(6.dp))
 
                             Text(
-                                text = "MESA ${call.tableNumber}",
+                                text = "${"MESA".translated(language)} ${call.tableNumber}",
                                 style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Black),
                                 color = Color.Black
                             )
 
                             Text(
-                                text = call.note,
+                                text = call.note.translated(language),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = Color.DarkGray
                             )
@@ -611,7 +610,7 @@ private fun AdminWaiterRadarTab(
                             ),
                             modifier = Modifier.testTag("attend_waiter_call_${call.id}")
                         ) {
-                            Text("Atender")
+                            Text("Atender".translated(language))
                         }
                     }
                 }
@@ -626,6 +625,7 @@ fun EditPriceDialog(
     onSave: (newPrice: Double, originalPrice: Double?, badgeTag: String?) -> Unit,
     onDismiss: () -> Unit
 ) {
+    val language = LocalAppLanguage.current
     val currency = LocalAppCurrency.current
     var priceText by remember { mutableStateOf(item.price.toInt().toString()) }
     var promoText by remember { mutableStateOf(item.originalPrice?.toInt()?.toString() ?: "") }
@@ -644,11 +644,11 @@ fun EditPriceDialog(
                     .padding(20.dp)
             ) {
                 Text(
-                    text = "Editar Precio & Promoción",
+                    text = "Editar Precio & Promoción".translated(language),
                     style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
                 )
                 Text(
-                    text = item.name,
+                    text = item.name.translated(language),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -658,7 +658,7 @@ fun EditPriceDialog(
                 OutlinedTextField(
                     value = priceText,
                     onValueChange = { priceText = it },
-                    label = { Text("Precio Actual (${currency.symbol})") },
+                    label = { Text("Precio Actual (${currency.symbol})".translated(language)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -668,7 +668,7 @@ fun EditPriceDialog(
                 OutlinedTextField(
                     value = promoText,
                     onValueChange = { promoText = it },
-                    label = { Text("Precio Anterior / Tachado (${currency.symbol})") },
+                    label = { Text("Precio Anterior / Tachado (${currency.symbol})".translated(language)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -678,7 +678,7 @@ fun EditPriceDialog(
                 OutlinedTextField(
                     value = badgeTag,
                     onValueChange = { badgeTag = it },
-                    label = { Text("Etiqueta Promocional (p.ej. PROMO, 2X1)") },
+                    label = { Text("Etiqueta Promocional (p.ej. PROMO, 2X1)".translated(language)) },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -695,7 +695,7 @@ fun EditPriceDialog(
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("Guardar Cambios Instantáneos")
+                    Text("Guardar Cambios Instantáneos".translated(language))
                 }
             }
         }

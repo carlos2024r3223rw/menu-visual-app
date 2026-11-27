@@ -80,15 +80,11 @@ fun DishDetailModal(
                         modifier = Modifier.fillMaxWidth().height(180.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
-                            text = when (dish.category.lowercase()) {
-                                "entradas" -> "🥗"
-                                "platos fuertes" -> "🥩"
-                                "bebidas" -> "🍹"
-                                "postres" -> "🍫"
-                                else -> "🍽️"
-                            },
-                            fontSize = 72.sp
+                        Icon(
+                            imageVector = Icons.Default.Star,
+                            contentDescription = null,
+                            tint = Color.White.copy(alpha = 0.3f),
+                            modifier = Modifier.size(72.dp)
                         )
                     }
 
@@ -124,7 +120,7 @@ fun DishDetailModal(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = dish.name,
+                            text = dish.name.translated(language),
                             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold),
                             modifier = Modifier.weight(1f)
                         )
@@ -138,7 +134,7 @@ fun DishDetailModal(
                     Spacer(modifier = Modifier.height(10.dp))
 
                     Text(
-                        text = dish.description,
+                        text = dish.description.translated(language),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -156,16 +152,16 @@ fun DishDetailModal(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
                         if (dish.isGlutenFree) {
-                            DetailChip(label = "🌾 " + "Sin Gluten".translated(language), color = Color(0xFF2E7D32))
+                            DetailChip(label = "Sin Gluten".translated(language), color = Color(0xFF2E7D32))
                         }
                         if (dish.isVegetarian) {
-                            DetailChip(label = "🌿 " + "Vegetariano".translated(language), color = Color(0xFF388E3C))
+                            DetailChip(label = "Vegetariano".translated(language), color = Color(0xFF388E3C))
                         }
                         if (dish.isSpicy) {
-                            DetailChip(label = "🌶️ " + "Picante".translated(language), color = Color(0xFFD32F2F))
+                            DetailChip(label = "Picante".translated(language), color = Color(0xFFD32F2F))
                         }
                         if (dish.isBestseller) {
-                            DetailChip(label = "⭐ " + "MÁS VENDIDOS".translated(language), color = Color(0xFFFFB300))
+                            DetailChip(label = "MÁS VENDIDOS".translated(language), color = Color(0xFFFFB300))
                         }
                     }
 

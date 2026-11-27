@@ -165,7 +165,7 @@ fun CartBottomBarAndDrawer(
                             style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
                         )
                         Text(
-                            text = "${"Mesa".translated(language)} $selectedTable • $totalCount platillos",
+                            text = "${"Mesa".translated(language)} $selectedTable • $totalCount ${"platillos".translated(language)}",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -205,12 +205,12 @@ fun CartBottomBarAndDrawer(
                             ) {
                                 Column(modifier = Modifier.weight(1f)) {
                                     Text(
-                                        text = cartItem.item.name,
+                                        text = cartItem.item.name.translated(language),
                                         style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
                                     )
                                     Row(verticalAlignment = Alignment.CenterVertically) {
                                         Text(
-                                            text = formatPrice(cartItem.item.price, currency) + " c/u",
+                                            text = formatPrice(cartItem.item.price, currency) + " " + "c/u".translated(language),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -221,7 +221,7 @@ fun CartBottomBarAndDrawer(
                                                 color = Color(0xFFFFB300)
                                             ) {
                                                 Text(
-                                                    text = "COMBO UPSELL",
+                                                    text = "COMBO UPSELL".translated(language),
                                                     fontSize = 9.sp,
                                                     fontWeight = FontWeight.Bold,
                                                     color = Color.Black,
@@ -240,7 +240,7 @@ fun CartBottomBarAndDrawer(
                                         onClick = { onUpdateQuantity(cartItem.item.id, -1) },
                                         modifier = Modifier.size(32.dp)
                                     ) {
-                                        Icon(imageVector = Icons.Default.Remove, contentDescription = "Restar")
+                                        Icon(imageVector = Icons.Default.Remove, contentDescription = "Restar".translated(language))
                                     }
 
                                     Text(
@@ -253,7 +253,7 @@ fun CartBottomBarAndDrawer(
                                         onClick = { onUpdateQuantity(cartItem.item.id, 1) },
                                         modifier = Modifier.size(32.dp)
                                     ) {
-                                        Icon(imageVector = Icons.Default.Add, contentDescription = "Sumar")
+                                        Icon(imageVector = Icons.Default.Add, contentDescription = "Sumar".translated(language))
                                     }
                                 }
                             }
@@ -281,7 +281,7 @@ fun CartBottomBarAndDrawer(
                     Icon(imageVector = Icons.Default.Restaurant, contentDescription = "Cocina")
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = "🚀 " + "Enviar Pedido a Cocina".translated(language) + " (${formatPrice(totalAmount, currency)})",
+                        text = "Enviar Pedido a Cocina".translated(language) + " (${formatPrice(totalAmount, currency)})",
                         style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
                     )
                 }

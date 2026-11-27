@@ -107,7 +107,7 @@ fun UpsellModalDialog(
 
                 // Question Title
                 Text(
-                    text = "¿Deseas acompañar tu %s con %s por solo %s?".translated(language).format(mainDish.name, suggestedDish.name, "+${formatPrice(discountPrice, currency)}"),
+                    text = "¿Deseas acompañar tu %s con %s por solo %s?".translated(language).format(mainDish.name.translated(language), suggestedDish.name.translated(language), "+${formatPrice(discountPrice, currency)}"),
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold,
                         textAlign = TextAlign.Center
@@ -143,9 +143,11 @@ fun UpsellModalDialog(
                                 ),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(
-                                text = "🍟",
-                                fontSize = 26.sp
+                            Icon(
+                                imageVector = Icons.Default.AutoAwesome,
+                                contentDescription = null,
+                                tint = Color.Black,
+                                modifier = Modifier.size(26.dp)
                             )
                         }
 
@@ -153,13 +155,13 @@ fun UpsellModalDialog(
 
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = suggestedDish.name,
+                                text = suggestedDish.name.translated(language),
                                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold),
                                 color = Color.White
                             )
                             Spacer(modifier = Modifier.height(2.dp))
                             Text(
-                                text = suggestedDish.description,
+                                text = suggestedDish.description.translated(language),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = Color(0xFFB0BEC5),
                                 maxLines = 2
@@ -231,7 +233,7 @@ fun UpsellModalDialog(
                         .testTag("decline_upsell_button")
                 ) {
                     Text(
-                        text = "No gracias, solo".translated(language) + " ${mainDish.name}",
+                        text = "No gracias, solo".translated(language) + " ${mainDish.name.translated(language)}",
                         style = MaterialTheme.typography.bodyMedium
                     )
                 }
