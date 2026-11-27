@@ -34,7 +34,8 @@ Because the app uses Room Database, all data stays on the device where it runs.
 
 | Customer menu | Owner orders by table | Analytics and sales | Waiter requests |
 | :---: | :---: | :---: | :---: |
-| <img width="200" alt="Customer menu screen" src="https://github.com/user-attachments/assets/840ec4a7-e1ea-4b4c-a1ad-308db1cdc491" /> | <img width="200" alt="Orders by table screen" src="https://github.com/user-attachments/assets/446dc387-cc5e-44c4-bf6e-c5d1f2184aa0" /> | <img width="200" alt="Analytics and sales screen" src="https://github.com/user-attachments/assets/cfbf8f68-11b4-4f49-aa39-cba6559134e1" /> | <img width="200" alt="Waiter requests screen" src="https://github.com/user-attachments/assets/4f104a75-2cc5-44c1-b393-69597477aab4" /> |
+| <img width="1080" height="2400" alt="Screenshot_20261127_172935" src="https://github.com/user-attachments/assets/356ca66b-a55f-4f38-bec4-30fd0e2aa15c" />
+ | <img width="200" alt="Orders by table screen" src="https://github.com/user-attachments/assets/446dc387-cc5e-44c4-bf6e-c5d1f2184aa0" /> | <img width="200" alt="Analytics and sales screen" src="https://github.com/user-attachments/assets/cfbf8f68-11b4-4f49-aa39-cba6559134e1" /> | <img width="200" alt="Waiter requests screen" src="https://github.com/user-attachments/assets/4f104a75-2cc5-44c1-b393-69597477aab4" /> |
 
 | Language and currency settings | Placing an order | Order sent confirmation |
 | :---: | :---: | :---: |
